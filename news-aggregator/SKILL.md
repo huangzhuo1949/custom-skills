@@ -30,7 +30,7 @@ python3 /home/huangzhuo/.opencode/skills/custom/news-aggregator/scripts/fetch_ne
 - 中时电子报繁体标题自动转简体
 - NYT / WaPo 通过 Google News RSS 抓取（绕过直接访问限制）
 - 识别跨媒体共同报道（含中英文交叉匹配）
-- 格式化输出到控制台并保存结构数据到 `.json`
+- 仅在终端输出保存后的 Markdown 文件路径，并保存结构数据到 `.json`
 
 **可选参数：**
 - `--date 2026-03-15`：指定日期（默认今天）
@@ -38,23 +38,25 @@ python3 /home/huangzhuo/.opencode/skills/custom/news-aggregator/scripts/fetch_ne
 
 ### 第二步：翻译并保存结果
 
-脚本的输出中包含英文标题（如《纽约时报》等）和可能的繁体中文标题（如《中时电子报》等）。你需要将它们全部转换为简体中文，再保存并展示：
+脚本产出的新闻数据中包含英文标题（如《纽约时报》等）和可能的繁体中文标题（如《中时电子报》等）。你需要将它们全部转换为简体中文，再保存到 Markdown 文件：
 
 1. **翻译英文标题**：将所有英文标题翻译为简体中文（要求新闻标题风格，简洁有力），并在翻译后附上原英文标题，格式如：
    `1. 简体中文翻译标题 / English Original Title（超链接：URL）`
 2. **繁转简**：检查所有中文标题，将其中包含的繁体字全部转换为简体中文。
 3. **保存文件**：将处理完毕、全部为简体中文的完整 Markdown 内容，使用 `Write` 工具保存到 `/home/huangzhuo/private/news/<今日日期>.md`。
 
-### 第三步：展示结果
+### 第三步：终端输出规则
 
-在完成文件保存后，将这份最终的纯简体中文的新闻列表直接展示给用户，并在最后告知：
+在完成文件保存后，**终端禁止输出新闻正文**。只能输出一行保存路径（Markdown 文件路径），例如：
 ```
-已保存至 /home/huangzhuo/private/news/<日期>.md
+/home/huangzhuo/private/news/<日期>.md
 ```
+
+禁止输出：新闻标题列表、共同报道内容、统计摘要或任何额外说明文本。
 
 ---
 
-## 输出格式
+## Markdown 文件内容格式
 
 ```
 ## 多媒体共同报道
@@ -107,10 +109,10 @@ python3 /home/huangzhuo/.opencode/skills/custom/news-aggregator/scripts/fetch_ne
 ```
 
 **Q: 英文媒体标题是英文，如何与中文媒体对比？**
-脚本内置了跨语言关键词映射表（特朗普↔Trump、伊朗↔Iran 等），能识别大部分重大国际事件的跨语言共同报道。展示时由 Claude 翻译英文标题为中文。
+脚本内置了跨语言关键词映射表（特朗普↔Trump、伊朗↔Iran 等），能识别大部分重大国际事件的跨语言共同报道。写入 Markdown 时由 Claude 翻译英文标题为中文。
 
 **Q: 中时电子报标题是繁体的吗？**
-脚本内置了基础的繁简转换，但为确保完全是简体中文，Claude 会在保存 Markdown 和展示结果前，再次进行全面的繁体转简体处理。
+脚本内置了基础的繁简转换，但为确保完全是简体中文，Claude 会在保存 Markdown 前再次进行全面的繁体转简体处理。
 
 **Q: 输出文件在哪？**
 `/home/huangzhuo/private/news/YYYY-MM-DD.md`（Markdown 格式，同目录有 `.json` 结构化数据）

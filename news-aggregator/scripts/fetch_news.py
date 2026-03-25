@@ -6,7 +6,8 @@
   python3 fetch_news.py [--date YYYY-MM-DD] [--output-dir /path/to/dir]
 
 输出:
-  - 格式化文本 (打印到 stdout)
+  - stdout 仅输出保存后的 Markdown 文件路径（单行）
+  - 保存完整 Markdown 到 output-dir/<date>.md
   - 保存结构化数据到 output-dir/<date>.json
 
 改进:
@@ -621,8 +622,12 @@ def main():
 
     output_text = format_output(all_sources, common, date_str)
 
-    # 保存 JSON
     os.makedirs(args.output_dir, exist_ok=True)
+
+    md_path = os.path.join(args.output_dir, f'{date_str}.md')
+    with open(md_path, 'w', encoding='utf-8') as f:
+        f.write(output_text)
+
     json_path = os.path.join(args.output_dir, f'{date_str}.json')
     with open(json_path, 'w', encoding='utf-8') as f:
         json.dump({
@@ -634,8 +639,7 @@ def main():
             ],
         }, f, ensure_ascii=False, indent=2)
 
-    # 输出到 stdout（供 Claude 展示给用户）
-    print(output_text)
+    print(md_path)
 
 
 if __name__ == '__main__':
